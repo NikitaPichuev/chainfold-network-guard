@@ -1,0 +1,21 @@
+name: Chainfold EVM Network Guard
+description: Compare a configured EVM chain ID with the observed chain ID before a release. Offline, no wallet or RPC keys.
+author: NikitaPichuev
+branding:
+  icon: check-circle
+  color: green
+inputs:
+  expected:
+    description: Expected public chain ID in decimal, hexadecimal or eip155 notation.
+    required: true
+  observed:
+    description: Public chain ID returned by eth_chainId, not the full RPC response.
+    required: true
+outputs:
+  chain-id:
+    description: Matched decimal chain ID.
+  hex:
+    description: Matched hexadecimal chain ID.
+runs:
+  using: node24
+  main: index.cjs
